@@ -17,11 +17,12 @@ import { Badge } from "@/components/ui/badge";
 import type { Engagement, EngagementStatus } from "@/lib/types";
 import { cn, seBadge, formatDateTime, formatRelativeTime } from "@/lib/se-theme";
 
-const STATUS_COLOR: Record<EngagementStatus, "blue" | "green" | "red" | "grey"> = {
+const STATUS_COLOR: Record<EngagementStatus, "blue" | "green" | "red" | "grey" | "purple"> = {
   Running: "blue",
   Completed: "green",
   Aborted: "red",
   Paused: "grey",
+  Scheduled: "purple",
 };
 
 interface EngagementHistoryTableProps {

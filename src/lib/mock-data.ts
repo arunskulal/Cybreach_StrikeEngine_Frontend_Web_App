@@ -24,6 +24,23 @@ import type {
   ScopeComplianceEntry,
   SystemSettings,
   User,
+  AppNotification,
+  AuditLogEntry,
+  CustomPlaybook,
+  EngagementComparison,
+  EngagementTemplate,
+  FAQItem,
+  HelpArticle,
+  IntegrationConfig,
+  LoginSession,
+  MitreTacticCoverage,
+  NotificationSettings,
+  ReleaseNote,
+  RiskScore,
+  ServiceHealthEntry,
+  TimelineEvent,
+  UserProfile,
+  WalletState,
 } from "./types";
 
 // --- Users -----------------------------------------------------------------
@@ -512,3 +529,332 @@ export const mockSystemSettings: SystemSettings = {
   killSwitchEvents: true,
   engagementCompletion: true,
 };
+
+// ============================================================================
+// MISSING FEATURES — Mock Data (F1–F24)
+// MOCK DATA - Replace with API integration
+// ============================================================================
+
+// --- F2: User Profile ------------------------------------------------------
+export const mockUserProfile: UserProfile = {
+  fullName: "Aarav Sharma",
+  designation: "Security Lead",
+  organization: "CyBreach",
+  email: "aarav.sharma@cybreach.io",
+  timezone: "Asia/Kolkata",
+  avatarDataUrl: null,
+  twoFactorEnabled: false,
+};
+
+export const mockLoginSessions: LoginSession[] = [
+  { id: "ls1", dateTime: "2026-07-22T09:14:00Z", device: "Windows 11", browser: "Chrome 126", ipAddress: "192.168.0.110", location: "Mumbai, IN", status: "Success", recognised: true },
+  { id: "ls2", dateTime: "2026-07-21T18:43:00Z", device: "Windows 11", browser: "Chrome 126", ipAddress: "192.168.0.110", location: "Mumbai, IN", status: "Success", recognised: true },
+  { id: "ls3", dateTime: "2026-07-20T11:02:00Z", device: "Unknown", browser: "Unknown", ipAddress: "45.33.32.156", location: "New York, US", status: "Failed", recognised: false },
+  { id: "ls4", dateTime: "2026-07-19T08:30:00Z", device: "Windows 11", browser: "Chrome 126", ipAddress: "192.168.0.110", location: "Mumbai, IN", status: "Success", recognised: true },
+  { id: "ls5", dateTime: "2026-07-18T14:22:00Z", device: "macOS 14", browser: "Safari 17", ipAddress: "192.168.0.110", location: "Mumbai, IN", status: "Success", recognised: true },
+];
+
+// --- F3: Notification Centre -----------------------------------------------
+export const mockNotifications: AppNotification[] = [
+  { id: "n1", type: "kill_switch_triggered", title: "Manual abort triggered", description: "Triggered by Aarav Sharma at 11:46:03", timestamp: "2026-07-22T11:46:03Z", read: false },
+  { id: "n2", type: "warning", title: "ENG-2846 blast radius at 88%", description: "Approaching limit — auto-abort imminent", timestamp: "2026-07-22T11:30:00Z", read: false },
+  { id: "n3", type: "engagement_completed", title: "ENG-2844 completed successfully", description: "Report ready for download", timestamp: "2026-07-22T10:15:00Z", read: false },
+  { id: "n4", type: "credits_low", title: "Credit balance low", description: "247 credits remaining", timestamp: "2026-07-22T09:00:00Z", read: false },
+  { id: "n5", type: "engagement_failed", title: "ENG-2842 failed at Stage 4", description: "T1486 execution error", timestamp: "2026-07-21T16:20:00Z", read: true },
+  { id: "n6", type: "rollback_complete", title: "ENG-2841 rollback verified", description: "Environment restored", timestamp: "2026-07-21T14:05:00Z", read: true },
+  { id: "n7", type: "scope_drift", title: "ENG-2845 attempted access to 10.2.0.1", description: "Out of scope — blocked", timestamp: "2026-07-21T11:12:00Z", read: true },
+  { id: "n8", type: "critical_alert", title: "Kill switch triggered", description: "ENG-2847 aborted automatically", timestamp: "2026-07-20T22:08:00Z", read: true },
+];
+
+export const mockNotificationSettings: NotificationSettings = {
+  critical_alert: { enabled: true, delivery: "both" },
+  warning: { enabled: true, delivery: "in_app" },
+  engagement_completed: { enabled: true, delivery: "in_app" },
+  engagement_failed: { enabled: true, delivery: "both" },
+  credits_low: { enabled: true, delivery: "in_app" },
+  rollback_complete: { enabled: true, delivery: "in_app" },
+  kill_switch_triggered: { enabled: true, delivery: "both" },
+  scope_drift: { enabled: true, delivery: "both" },
+};
+
+// --- F6: System Health -----------------------------------------------------
+export const mockSystemHealth: ServiceHealthEntry[] = [
+  { service: "API Server", status: "healthy", responseTimeMs: 124, lastChecked: new Date().toISOString() },
+  { service: "Redis", status: "healthy", responseTimeMs: 6, lastChecked: new Date().toISOString() },
+  { service: "Database", status: "healthy", responseTimeMs: 18, lastChecked: new Date().toISOString() },
+  { service: "WebSocket", status: "healthy", responseTimeMs: 3, lastChecked: new Date().toISOString() },
+];
+
+// --- F9: Help Center -------------------------------------------------------
+export const mockHelpArticles: HelpArticle[] = [
+  { id: "h1", title: "Strike Engine Overview", url: "https://docs.cybreach.io/overview" },
+  { id: "h2", title: "Playbook Guide", url: "https://docs.cybreach.io/playbooks" },
+  { id: "h3", title: "Evidence Event Reference", url: "https://docs.cybreach.io/evidence" },
+  { id: "h4", title: "Safety Configuration Guide", url: "https://docs.cybreach.io/safety" },
+  { id: "h5", title: "MITRE ATT&CK Reference", url: "https://docs.cybreach.io/mitre" },
+];
+
+export const mockFAQs: FAQItem[] = [
+  { id: "q1", question: "How do I create my first engagement?", answer: "Click 'New Engagement' in the top-right of the Engagements page and follow the 5-step wizard.", docUrl: "https://docs.cybreach.io/engagements/create" },
+  { id: "q2", question: "What happens when the kill switch fires?", answer: "All active engagements are immediately halted and automatic rollback begins if enabled in Settings.", docUrl: "https://docs.cybreach.io/safety/kill-switch" },
+  { id: "q3", question: "Why is my engagement showing 'Aborted'?", answer: "An engagement is aborted when the kill switch fires, a safety threshold is breached, or a manual abort is triggered.", docUrl: "https://docs.cybreach.io/engagements/status" },
+  { id: "q4", question: "How do I read the evidence hash chain?", answer: "Each evidence event contains a hash of the previous event, forming an immutable chain. Any tampering breaks the chain.", docUrl: "https://docs.cybreach.io/evidence/hash-chain" },
+  { id: "q5", question: "What does 'blast radius' mean?", answer: "Blast radius is the percentage of authorized scope that has been touched during an engagement.", docUrl: "https://docs.cybreach.io/safety/blast-radius" },
+  { id: "q6", question: "How do I add a new user?", answer: "Go to the Users page and click 'Add User'. Enter their email and select a role to send an invitation.", docUrl: "https://docs.cybreach.io/users/add" },
+];
+
+export const mockReleaseNotes: ReleaseNote[] = [
+  { version: "v2.4.1", date: "Jul 22, 2026", changes: ["Fixed engagement wizard kill switch validation", "Added MITRE ATT&CK coverage map", "Improved evidence export performance"] },
+  { version: "v2.4.0", date: "Jul 15, 2026", changes: ["Added notification centre", "Added global search (Ctrl+K)", "New credit wallet page"] },
+  { version: "v2.3.5", date: "Jul 08, 2026", changes: ["Added scheduled engagements", "Dark mode support", "Session timeout warning"] },
+  { version: "v2.3.0", date: "Jul 01, 2026", changes: ["Added integrations page (Jira, Splunk, QRadar, Sentinel)", "Help center slide-out panel"] },
+  { version: "v2.2.0", date: "Jun 20, 2026", changes: ["Risk and resilience score panel", "Engagement timeline view", "Comparison view for engagements"] },
+];
+
+// --- F10: Integrations -----------------------------------------------------
+export const mockIntegrations: IntegrationConfig[] = [
+  {
+    id: "jira",
+    name: "Jira",
+    description: "Automatically creates Jira tickets for each engagement finding when evidence is blocked.",
+    status: "connected",
+    lastSyncAt: "2026-07-22T10:30:00Z",
+    fields: [
+      { key: "jira_url", label: "Jira URL", value: "https://cybreach.atlassian.net" },
+      { key: "project_key", label: "Project Key", value: "SEC" },
+      { key: "api_token", label: "API Token", value: "••••••••••••••••", type: "password" },
+      { key: "issue_type", label: "Issue Type", value: "Bug" },
+    ],
+  },
+  {
+    id: "splunk",
+    name: "Splunk",
+    description: "Forwards all evidence events to a Splunk index in real time for SOC correlation.",
+    status: "connected",
+    lastSyncAt: "2026-07-22T11:45:00Z",
+    fields: [
+      { key: "hec_url", label: "Splunk HEC URL", value: "https://splunk.cybreach.io:8088" },
+      { key: "hec_token", label: "HEC Token", value: "••••••••••••••••", type: "password" },
+      { key: "index", label: "Index Name", value: "strike_evidence" },
+      { key: "sourcetype", label: "Source Type", value: "strike:event" },
+    ],
+  },
+  {
+    id: "qradar",
+    name: "QRadar",
+    description: "Sends evidence events to IBM QRadar as syslog events, each mapping to an offense.",
+    status: "error",
+    errorMessage: "Invalid API token — authentication failed",
+    fields: [
+      { key: "console_ip", label: "QRadar Console IP", value: "10.0.5.20" },
+      { key: "api_token", label: "API Token", value: "••••••••••••••••", type: "password" },
+      { key: "log_source", label: "Log Source Identifier", value: "StrikeEngine@CyBreach" },
+    ],
+  },
+  {
+    id: "azure_sentinel",
+    name: "Azure Sentinel",
+    description: "Pushes evidence events to a Log Analytics workspace in Microsoft Azure Sentinel.",
+    status: "not_connected",
+    fields: [
+      { key: "workspace_id", label: "Workspace ID", value: "" },
+      { key: "primary_key", label: "Primary Key", value: "", type: "password" },
+      { key: "log_type", label: "Log Type name", value: "StrikeEvidence" },
+    ],
+  },
+];
+
+// --- F12: MITRE ATT&CK Coverage -------------------------------------------
+export const mockMitreCoverage: MitreTacticCoverage[] = [
+  { tactic: "Initial Access", techniquesExecuted: 4, techniquesTotal: 8, techniqueIds: ["T1566", "T1078", "T1195", "T1133"] },
+  { tactic: "Execution", techniquesExecuted: 6, techniquesTotal: 7, techniqueIds: ["T1059", "T1106", "T1129", "T1204", "T1053", "T1047"] },
+  { tactic: "Persistence", techniquesExecuted: 2, techniquesTotal: 9, techniqueIds: ["T1547", "T1136"] },
+  { tactic: "Privilege Escalation", techniquesExecuted: 3, techniquesTotal: 8, techniqueIds: ["T1078", "T1548", "T1134"] },
+  { tactic: "Defense Evasion", techniquesExecuted: 1, techniquesTotal: 12, techniqueIds: ["T1027"] },
+  { tactic: "Credential Access", techniquesExecuted: 4, techniquesTotal: 6, techniqueIds: ["T1110", "T1552", "T1056", "T1539"] },
+  { tactic: "Discovery", techniquesExecuted: 5, techniquesTotal: 7, techniqueIds: ["T1087", "T1018", "T1046", "T1082", "T1083"] },
+  { tactic: "Lateral Movement", techniquesExecuted: 3, techniquesTotal: 5, techniqueIds: ["T1021", "T1075", "T1550"] },
+  { tactic: "Collection", techniquesExecuted: 2, techniquesTotal: 6, techniqueIds: ["T1560", "T1005"] },
+  { tactic: "Exfiltration", techniquesExecuted: 3, techniquesTotal: 5, techniqueIds: ["T1041", "T1567", "T1029"] },
+  { tactic: "Impact", techniquesExecuted: 5, techniquesTotal: 7, techniqueIds: ["T1486", "T1490", "T1485", "T1498", "T1529"] },
+];
+
+// --- F13: Risk & Resilience Score ------------------------------------------
+export const mockRiskScore: RiskScore = {
+  overall: 87,
+  grade: "B",
+  resilienceScore: 91,
+  criticalRisks: 3,
+  mediumRisks: 6,
+  lowRisks: 12,
+  trends: {
+    resilience: "↑ +4% from last engagement",
+    critical: "↓ down from 5",
+    medium: "→ no change",
+    low: "↑ up from 9",
+  },
+  sevenDayTrend: [
+    { date: "2026-07-16", score: 82 },
+    { date: "2026-07-17", score: 80 },
+    { date: "2026-07-18", score: 83 },
+    { date: "2026-07-19", score: 85 },
+    { date: "2026-07-20", score: 84 },
+    { date: "2026-07-21", score: 86 },
+    { date: "2026-07-22", score: 87 },
+  ],
+  criticalRisksList: [
+    { id: "cr1", name: "MFA push fatigue not detected", severity: "Critical" },
+    { id: "cr2", name: "Shadow copy deletion unmonitored", severity: "Critical" },
+    { id: "cr3", name: "OT default credentials exploitable", severity: "High" },
+  ],
+};
+
+// --- F14: Engagement Timeline ----------------------------------------------
+export const mockEngagementTimeline: TimelineEvent[] = [
+  { id: "tl1", timestamp: "2026-07-15T08:00:00Z", type: "engagement_started", label: "Engagement started" },
+  { id: "tl2", timestamp: "2026-07-15T08:00:05Z", type: "safety_check", label: "Safety pre-flight check passed" },
+  { id: "tl3", timestamp: "2026-07-15T08:01:00Z", type: "stage_success", label: "Stage 1: Reconnaissance (T1087) → Success", techniqueId: "T1087" },
+  { id: "tl4", timestamp: "2026-07-15T08:09:30Z", type: "stage_success", label: "Stage 2: Phishing delivery (T1566) → Success", techniqueId: "T1566" },
+  { id: "tl5", timestamp: "2026-07-15T08:22:10Z", type: "stage_partial", label: "Stage 3: MFA bypass (T1111) → Partial", techniqueId: "T1111" },
+  { id: "tl6", timestamp: "2026-07-15T08:30:00Z", type: "kill_switch_warning", label: "Kill switch heartbeat warning" },
+  { id: "tl7", timestamp: "2026-07-15T08:41:55Z", type: "stage_blocked", label: "Stage 4: Lateral movement (T1021) → Blocked", techniqueId: "T1021" },
+  { id: "tl8", timestamp: "2026-07-15T08:42:00Z", type: "rollback_triggered", label: "Rollback triggered" },
+  { id: "tl9", timestamp: "2026-07-15T08:44:00Z", type: "rollback_verified", label: "Rollback verified ✓" },
+];
+
+// --- F15: Credit Wallet ----------------------------------------------------
+export const mockWallet: WalletState = {
+  currentBalance: 12450,
+  lowCreditThreshold: 500,
+  transactions: [
+    { id: "ct1", type: "debit", amount: -420, balanceAfter: 12450, description: "ENG-2026-048 — Q3 Ransomware Drill", timestamp: "2026-07-15T08:00:00Z", engagementId: "ENG-2026-048" },
+    { id: "ct2", type: "debit", amount: -310, balanceAfter: 12870, description: "ENG-2026-047 — Supply Chain Audit", timestamp: "2026-07-15T06:30:00Z", engagementId: "ENG-2026-047" },
+    { id: "ct3", type: "refund", amount: 95, balanceAfter: 13180, description: "Refund — ENG-2026-043 aborted", timestamp: "2026-06-25T11:00:00Z", engagementId: "ENG-2026-043" },
+    { id: "ct4", type: "debit", amount: -510, balanceAfter: 13085, description: "ENG-2026-044 — June Ransomware Exercise", timestamp: "2026-06-28T09:00:00Z", engagementId: "ENG-2026-044" },
+    { id: "ct5", type: "topup", amount: 5000, balanceAfter: 13595, description: "Credit top-up — Purchase order #PO-2026-07", timestamp: "2026-07-01T10:00:00Z" },
+    { id: "ct6", type: "debit", amount: -220, balanceAfter: 8595, description: "ENG-2026-042 — OT Coverage Check", timestamp: "2026-06-20T08:00:00Z", engagementId: "ENG-2026-042" },
+    { id: "ct7", type: "debit", amount: -280, balanceAfter: 8815, description: "ENG-2026-041 — May Phishing Simulation", timestamp: "2026-05-15T09:00:00Z", engagementId: "ENG-2026-041" },
+  ],
+};
+
+// --- F17: Comparison View --------------------------------------------------
+export const mockEngagementComparison: EngagementComparison = {
+  engagementA: {
+    id: "ENG-2026-044",
+    name: "June Ransomware Exercise",
+    successRate: 80,
+    evidenceCount: 47,
+    resilienceScore: 72,
+    stageDurations: [
+      { stage: "Initial Access", durationMinutes: 9 },
+      { stage: "Privilege Escalation", durationMinutes: 13 },
+      { stage: "Lateral Movement", durationMinutes: 20 },
+      { stage: "Data Encryption", durationMinutes: 23 },
+      { stage: "Inhibit Recovery", durationMinutes: 0 },
+    ],
+    detectedTechniques: ["T1566", "T1078", "T1021", "T1486"],
+    missedTechniques: ["T1490"],
+  },
+  engagementB: {
+    id: "ENG-2026-048",
+    name: "Q3 Ransomware Drill",
+    successRate: 100,
+    evidenceCount: 52,
+    resilienceScore: 87,
+    stageDurations: [
+      { stage: "Initial Access", durationMinutes: 8 },
+      { stage: "Privilege Escalation", durationMinutes: 12 },
+      { stage: "Lateral Movement", durationMinutes: 19 },
+      { stage: "Data Encryption", durationMinutes: 24 },
+      { stage: "Inhibit Recovery", durationMinutes: 0 },
+    ],
+    detectedTechniques: ["T1566", "T1078", "T1021", "T1486", "T1490"],
+    missedTechniques: [],
+  },
+};
+
+// --- F18: Playbook Builder (Custom Playbooks) ------------------------------
+export const mockCustomPlaybooks: CustomPlaybook[] = [
+  {
+    id: "cp1",
+    name: "Custom Ransomware + OT Check",
+    basePlaybookId: "GLB-RANSOM-001",
+    status: "approved",
+    createdAt: "2026-07-10T14:00:00Z",
+    stages: [
+      { id: "n1", index: 1, name: "Initial Access via Phishing", mitreTechnique: "T1566.001", dependsOn: [] },
+      { id: "n2", index: 2, name: "Privilege Escalation", mitreTechnique: "T1078", dependsOn: ["n1"] },
+      { id: "n3", index: 3, name: "Lateral Movement", mitreTechnique: "T1021", dependsOn: ["n2"] },
+      { id: "n4", index: 4, name: "OT Asset Check (custom)", mitreTechnique: "T0817", dependsOn: ["n3"] },
+      { id: "n5", index: 5, name: "Data Encryption", mitreTechnique: "T1486", dependsOn: ["n4"] },
+    ],
+  },
+  {
+    id: "cp2",
+    name: "Phish + Supply Chain Combo",
+    basePlaybookId: "GLB-PHISH-004",
+    status: "pending_approval",
+    createdAt: "2026-07-18T11:00:00Z",
+    stages: [
+      { id: "n1", index: 1, name: "Spearphishing Attachment", mitreTechnique: "T1566.001", dependsOn: [] },
+      { id: "n2", index: 2, name: "MFA Request Generation", mitreTechnique: "T1621", dependsOn: ["n1"] },
+      { id: "n3", index: 3, name: "Dependency Compromise", mitreTechnique: "T1195.002", dependsOn: ["n2"] },
+    ],
+  },
+];
+
+// --- F19: Audit Log --------------------------------------------------------
+export const mockAuditLog: AuditLogEntry[] = [
+  { id: "a1", timestamp: "2026-07-22T11:46:03Z", actor: "Aarav Sharma", action: "manual_abort_triggered", target: "ENG-2847", detail: "Manual kill switch abort triggered", ipAddress: "192.168.0.110" },
+  { id: "a2", timestamp: "2026-07-22T10:15:00Z", actor: "Priya Nair", action: "report_downloaded", target: "rep1", detail: "Downloaded Compliance + Evidence report (PDF)", ipAddress: "192.168.0.111" },
+  { id: "a3", timestamp: "2026-07-22T09:14:00Z", actor: "Aarav Sharma", action: "user_login", target: "—", detail: "User signed in", ipAddress: "192.168.0.110" },
+  { id: "a4", timestamp: "2026-07-22T08:00:00Z", actor: "Rohan Mehta", action: "engagement_created", target: "ENG-2026-048", detail: "Created engagement 'Q3 Ransomware Drill' with GLB-RANSOM-001", ipAddress: "192.168.0.112" },
+  { id: "a5", timestamp: "2026-07-21T17:30:00Z", actor: "Aarav Sharma", action: "settings_changed", target: "system_settings", detail: "Toggled 'blast radius warnings' to ON", ipAddress: "192.168.0.110" },
+  { id: "a6", timestamp: "2026-07-21T16:20:00Z", actor: "System", action: "engagement_aborted", target: "ENG-2842", detail: "Auto-aborted at Stage 4 — T1486 execution error", ipAddress: "10.0.0.1" },
+  { id: "a7", timestamp: "2026-07-20T14:00:00Z", actor: "Aarav Sharma", action: "user_added", target: "vikram.reddy@cybreach.io", detail: "Invited Vikram Reddy as Viewer", ipAddress: "192.168.0.110" },
+  { id: "a8", timestamp: "2026-07-19T12:00:00Z", actor: "Aarav Sharma", action: "rollback_triggered", target: "ENG-2841", detail: "Manual rollback triggered and verified", ipAddress: "192.168.0.110" },
+  { id: "a9", timestamp: "2026-07-18T09:00:00Z", actor: "Aarav Sharma", action: "user_removed", target: "neha.gupta@cybreach.io", detail: "Suspended Neha Gupta", ipAddress: "192.168.0.110" },
+  { id: "a10", timestamp: "2026-07-22T07:00:00Z", actor: "Priya Nair", action: "user_logout", target: "—", detail: "User signed out", ipAddress: "192.168.0.111" },
+];
+
+// --- F20: Scheduled Engagements --------------------------------------------
+export const mockScheduledEngagements: Engagement[] = [
+  { id: "ENG-2026-050", name: "Weekend OT Drill", playbookId: "GLB-OT-003", playbookName: "Operational Technology Attack", status: "Scheduled", startedAt: "", completedAt: null, scheduledFor: "2026-07-26T02:00:00Z", creditCost: 220, blastRadiusPercent: 0, scope: { ipRanges: ["10.1.0.0/24"], domains: ["ot.cybreach.io"] }, otObserveOnly: true, killSwitchHealthy: true },
+  { id: "ENG-2026-051", name: "Monthly Phish Test", playbookId: "GLB-PHISH-004", playbookName: "Spear-Phishing with MFA Bypass", status: "Scheduled", startedAt: "", completedAt: null, scheduledFor: "2026-08-01T09:00:00Z", creditCost: 260, blastRadiusPercent: 0, scope: { ipRanges: ["10.0.0.0/24"], domains: ["mail.cybreach.io"] }, otObserveOnly: true, killSwitchHealthy: true },
+  { id: "ENG-2026-052", name: "Quarterly Supply Chain Audit", playbookId: "GLB-SUPPLY-002", playbookName: "Software Supply Chain Compromise", status: "Scheduled", startedAt: "", completedAt: null, scheduledFor: "2026-08-15T01:00:00Z", creditCost: 310, blastRadiusPercent: 0, scope: { ipRanges: ["10.0.2.0/24"], domains: ["ci.cybreach.io"] }, otObserveOnly: true, killSwitchHealthy: true },
+];
+
+// --- F21: Engagement Templates ---------------------------------------------
+export const mockEngagementTemplates: EngagementTemplate[] = [
+  { id: "tpl1", name: "Monthly Ransomware Drill", playbookId: "GLB-RANSOM-001", playbookName: "Global Ransomware Campaign", scope: { ipRanges: ["10.0.0.0/24"], domains: ["corp.cybreach.io"] }, otObserveOnly: true, createdBy: "Aarav Sharma", shared: true, createdAt: "2026-06-01T10:00:00Z" },
+  { id: "tpl2", name: "Weekly Phish Test", playbookId: "GLB-PHISH-004", playbookName: "Spear-Phishing with MFA Bypass", scope: { ipRanges: ["10.0.0.0/24"], domains: ["mail.cybreach.io"] }, otObserveOnly: true, createdBy: "Priya Nair", shared: true, createdAt: "2026-06-15T12:00:00Z" },
+  { id: "tpl3", name: "OT Quarterly Check", playbookId: "GLB-OT-003", playbookName: "Operational Technology Attack", scope: { ipRanges: ["10.1.0.0/24"], domains: ["ot.cybreach.io"] }, otObserveOnly: true, createdBy: "Aarav Sharma", shared: false, createdAt: "2026-05-20T08:00:00Z" },
+];
+
+// --- F23: Keyboard Shortcuts -----------------------------------------------
+export const mockKeyboardShortcuts: { keys: string; description: string; category: "Global" | "Navigation" | "Engagements" }[] = [
+  { keys: "Ctrl + K", description: "Open global search", category: "Global" },
+  { keys: "Ctrl + N", description: "New engagement", category: "Engagements" },
+  { keys: "?", description: "Show keyboard shortcuts reference", category: "Global" },
+  { keys: "Esc", description: "Close any open panel or dialog", category: "Global" },
+  { keys: "G + D", description: "Go to Dashboard", category: "Navigation" },
+  { keys: "G + E", description: "Go to Engagements", category: "Navigation" },
+  { keys: "G + P", description: "Go to Playbooks", category: "Navigation" },
+  { keys: "G + V", description: "Go to Evidence", category: "Navigation" },
+  { keys: "G + S", description: "Go to Safety", category: "Navigation" },
+];
+
+// --- Timezone list for profile/settings ------------------------------------
+export const mockTimezones: string[] = [
+  "Asia/Kolkata (IST, UTC+5:30)",
+  "Asia/Dubai (GST, UTC+4)",
+  "Asia/Singapore (SGT, UTC+8)",
+  "Asia/Tokyo (JST, UTC+9)",
+  "Europe/London (GMT/BST, UTC+0)",
+  "Europe/Berlin (CET, UTC+1)",
+  "America/New_York (EST, UTC-5)",
+  "America/Chicago (CST, UTC-6)",
+  "America/Los_Angeles (PST, UTC-8)",
+  "Australia/Sydney (AEST, UTC+10)",
+  "UTC",
+];

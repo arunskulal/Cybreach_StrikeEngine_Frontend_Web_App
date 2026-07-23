@@ -44,6 +44,9 @@ interface WizardState {
   domains: string;
   otObserveOnly: boolean;
   killSwitchConfirmed: boolean;
+  scheduledFor: string; // F20: empty string = launch now, otherwise ISO datetime-local
+  saveAsTemplate: boolean; // F21: save this config as a reusable template
+  templateName: string; // F21: name for the saved template
 }
 
 const INITIAL: WizardState = {
@@ -53,6 +56,9 @@ const INITIAL: WizardState = {
   domains: "",
   otObserveOnly: true,
   killSwitchConfirmed: false,
+  scheduledFor: "",
+  saveAsTemplate: false,
+  templateName: "",
 };
 
 export function EngagementWizard() {
@@ -108,12 +114,28 @@ export function EngagementWizard() {
   })();
 
   const handleLaunch = () => {
-    // Per spec: "After clicking the wizard closes and the new engagement
-    // appears at the top of the list with status 'Running.'"
-    pushToast({
-      title: "Engagement launched",
-      description: `"${state.name}" is now running with ${selectedPlaybook?.name ?? "the selected playbook"}.`,
-    });
+    // F20: If scheduled, show a scheduling toast instead of a launch toast.
+    if (state.scheduledFor) {
+      const when = new Date(state.scheduledFor).toLocaleString();
+      pushToast({
+        title: "Engagement scheduled",
+        description: `"${state.name}" is scheduled to run at ${when}. You'll receive an email when it starts.`,
+      });
+    } else {
+      // Per spec: "After clicking the wizard closes and the new engagement
+      // appears at the top of the list with status 'Running.'"
+      pushToast({
+        title: "Engagement launched",
+        description: `"${state.name}" is now running with ${selectedPlaybook?.name ?? "the selected playbook"}.`,
+      });
+    }
+    // F21: Save as template if requested
+    if (state.saveAsTemplate && state.templateName.trim()) {
+      pushToast({
+        title: "Template saved",
+        description: `"${state.templateName}" is now available in the Templates library.`,
+      });
+    }
     closeWizard();
   };
 
@@ -295,6 +317,58 @@ export function EngagementWizard() {
                   }
                 />
               </dl>
+
+              {/* F20: Scheduling option on the Review & Launch step */}
+              <div className="rounded-lg border border-border p-3 space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-medium">Schedule for later</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">Leave empty to launch immediately. Scheduled engagements run at off-peak hours.</p>
+                  </div>
+                  <Switch
+                    checked={state.scheduledFor !== ""}
+                    onCheckedChange={(v) => setState((s) => ({ ...s, scheduledFor: v ? new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 16) : "" }))}
+                    aria-label="Toggle scheduling"
+                  />
+                </div>
+                {state.scheduledFor !== "" && (
+                  <div className="space-y-1.5">
+                    <Label htmlFor="sched-time" className="text-xs">Date &amp; time</Label>
+                    <Input
+                      id="sched-time"
+                      type="datetime-local"
+                      value={state.scheduledFor}
+                      onChange={(e) => setState((s) => ({ ...s, scheduledFor: e.target.value }))}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* F21: Save as template option on the Review & Launch step */}
+              <div className="rounded-lg border border-border p-3 space-y-2">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-medium">Save as template</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">Reuse this configuration for future engagements.</p>
+                  </div>
+                  <Switch
+                    checked={state.saveAsTemplate}
+                    onCheckedChange={(v) => setState((s) => ({ ...s, saveAsTemplate: v }))}
+                    aria-label="Toggle save as template"
+                  />
+                </div>
+                {state.saveAsTemplate && (
+                  <div className="space-y-1.5">
+                    <Label htmlFor="tpl-name" className="text-xs">Template name</Label>
+                    <Input
+                      id="tpl-name"
+                      placeholder="e.g. Monthly Ransomware Drill"
+                      value={state.templateName}
+                      onChange={(e) => setState((s) => ({ ...s, templateName: e.target.value }))}
+                    />
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>

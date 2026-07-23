@@ -5,6 +5,9 @@
 // Per spec: "When a user opens the web application, the Login page should be
 // displayed first. After successful authentication, the user should be
 // redirected to the main Dashboard Overview page."
+//
+// F1 SURGICAL ADDITION: "Forgot your password?" link below the Password field
+// and above the Sign In button. Clicking it shows the 3-step ForgotPasswordFlow.
 // ============================================================================
 
 import { useState } from "react";
@@ -13,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAppStore } from "@/lib/store";
+import { ForgotPasswordFlow } from "./ForgotPasswordFlow";
 
 export function LoginPage() {
   const login = useAppStore((s) => s.login);
@@ -20,6 +24,9 @@ export function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  // F1: Forgot password flow toggle
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +36,6 @@ export function LoginPage() {
       return;
     }
     setSubmitting(true);
-    // Simulate a brief async auth call.
     setTimeout(() => {
       const ok = login(email, password);
       if (!ok) {
@@ -38,6 +44,11 @@ export function LoginPage() {
       setSubmitting(false);
     }, 400);
   };
+
+  // F1: Render the forgot password flow when toggled
+  if (showForgotPassword) {
+    return <ForgotPasswordFlow onBackToLogin={() => setShowForgotPassword(false)} />;
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 p-4">
@@ -98,6 +109,18 @@ export function LoginPage() {
             </div>
           </div>
 
+          {/* F1: Forgot your password? link — below password field, above sign-in button.
+              Right-aligned, small grey text per spec. */}
+          <div className="flex justify-end -mt-2">
+            <button
+              type="button"
+              onClick={() => setShowForgotPassword(true)}
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Forgot your password?
+            </button>
+          </div>
+
           {error && (
             <div
               role="alert"
@@ -125,17 +148,14 @@ export function LoginPage() {
 
           <p className="text-xs text-center text-muted-foreground mt-4">
             Don't have an account?{" "}
-            
-           <a href="/signup"
-           className="text-blue-600 font-medium hover:underline"
 
-           >
-            Sign up
-            
-           </a>
+            <a href="/signup"
+            className="text-blue-600 font-medium hover:underline"
+            >
+              Sign up
+
+            </a>
           </p>
-
-                                      
         </form>
       </div>
     </div>

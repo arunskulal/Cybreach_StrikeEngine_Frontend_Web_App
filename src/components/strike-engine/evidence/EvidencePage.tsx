@@ -7,16 +7,20 @@
 // ============================================================================
 
 import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
 import { PipelineStatus } from "./PipelineStatus";
 import { LiveSparkline } from "./LiveSparkline";
 import { EvidenceFilters, type EvidenceFilterState } from "./EvidenceFilters";
 import { EventLogTable } from "./EventLogTable";
 import { ExportMenu } from "./ExportMenu";
+import { EmptyState } from "../common/EmptyState";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { useAppStore } from "@/lib/store";
 import { mockEvidenceEvents, mockEngagements } from "@/lib/mock-data";
 
 export function EvidencePage() {
+  const setSection = useAppStore((s) => s.setSection);
   const [filters, setFilters] = useState<EvidenceFilterState>({
     engagementId: "all",
     dateFrom: "",
@@ -99,8 +103,18 @@ export function EvidencePage() {
         <ExportMenu events={filtered} />
       </div>
 
-      {/* Event log */}
-      <EventLogTable events={filtered} />
+      {/* Event log — F22 empty state with CTAs when no events */}
+      {filtered.length === 0 ? (
+        <EmptyState
+          icon={Search}
+          title="No evidence events found"
+          message="Start an engagement or adjust your filters."
+          primaryAction={{ label: "Clear filters", onClick: () => setFilters({ engagementId: "all", dateFrom: "", dateTo: "", techniqueId: "", outcome: "all", eventType: "all" }) }}
+          secondaryAction={{ label: "Go to Engagements", onClick: () => setSection("engagements") }}
+        />
+      ) : (
+        <EventLogTable events={filtered} />
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import { ThemeProvider } from "next-themes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,27 +14,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-
-
 export const metadata: Metadata = {
-  title: "CyBreach - Autonomous Cybersecurity Platform",
-  description: "CyBreach Strike Engine — Autonomous breach Attack simulation and cybersecurity platform. Built with TypeScript, Tailwind CSS, and shadcn/ui.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
+  title: "CyBreach — Autonomous Cybersecurity Platform",
+  description: "Autonomous breach simulation and cybersecurity validation platform.",
+  keywords: ["CyBreach", "Strike Engine", "breach simulation", "MITRE ATT&CK"],
+  authors: [{ name: "CyBreach" }],
   icons: {
-    icon: "/CyArt_logo.svg",
-  },
-  openGraph: {
-    title: "CyBreach - Autonomous Cybersecurity Platform",
-    description: "Autonomous breach Attack simulation and cybersecurity platform.",
-    url: "https://chat.z.ai",
-    siteName: "Z.ai",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CyBreach - Autonomous Cybersecurity Platform",
-    description: "Autonomous breach Attack simulation and cybersecurity platform.",
+    icon: "C:\Ak23\CyArt\Projects\Frontend\Frontend Web App\Cybreach_StrikeEngine_Frontend_Web_App\public\CyArt_logo",
   },
 };
 
@@ -47,8 +34,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
-        {children}
-        <Toaster />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

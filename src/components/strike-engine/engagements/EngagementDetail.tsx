@@ -31,6 +31,7 @@ import {
 import { CheckCircle2, XCircle, MinusCircle, ShieldCheck, ShieldAlert } from "lucide-react";
 import type { EngagementDetail as EngagementDetailType } from "@/lib/types";
 import { cn, seBadge, seText, formatDateTime } from "@/lib/se-theme";
+import { EngagementTimeline } from "./EngagementTimeline";
 
 interface EngagementDetailProps {
   detail: EngagementDetailType | null;
@@ -147,6 +148,11 @@ export function EngagementDetail({ detail, open, onOpenChange }: EngagementDetai
             </ScrollArea>
           </div>
         </section>
+
+        {/* F14: Engagement Timeline View */}
+        <div className="mt-6">
+          <EngagementTimeline />
+        </div>
 
         {/* Scope */}
         <section aria-label="Scope definition" className="mt-6">
