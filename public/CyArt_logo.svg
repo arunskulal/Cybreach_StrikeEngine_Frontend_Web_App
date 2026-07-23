@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+
+  <!-- Background shield -->
+  <path
+    d="M100 10 L180 40 L180 100 C180 145 145 175 100 190 C55 175 20 145 20 100 L20 40 Z"
+    fill="#1D4ED8"
+  />
+
+  <!-- Inner shield -->
+  <path
+    d="M100 30 L162 55 L162 100 C162 135 135 160 100 173 C65 160 38 135 38 100 L38 55 Z"
+    fill="#2563EB"
+  />
+
+  <!-- CY letters -->
+  <text
+    x="100"
+    y="115"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-weight="bold"
+    font-size="52"
+    fill="white"
+    letter-spacing="2"
+  >CY</text>
+
+  <!-- Bottom label -->
+  <text
+    x="100"
+    y="140"
+    text-anchor="middle"
+    font-family="Arial, sans-serif"
+    font-size="16"
+    fill="#93C5FD"
+    letter-spacing="3"
+  >ART</text>
+
+</svg>
